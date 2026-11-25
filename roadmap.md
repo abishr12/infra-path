@@ -1,6 +1,6 @@
 # Infra Software Engineer Roadmap
 
-C-first systems foundations → distributed systems → production. ~14–15 months at ~10 hrs/week. Advance on proficiency, not the calendar: move on only when you can build, explain, test, and debug the stage's project.
+C-first systems foundations → distributed systems → production & platform. ~15–16 months at ~10 hrs/week. Advance on proficiency, not the calendar: move on only when you can build, explain, test, and debug the stage's project.
 
 ## 1. C & computer systems — months 1–2
 - CMU 15-213 lectures + CS:APP ch. 2, 3, 7, parts of 9
@@ -37,19 +37,22 @@ C-first systems foundations → distributed systems → production. ~14–15 mon
 - Tools: perf, strace, gdb, flame graphs, sanitizers
 - **Build:** benchmark the HTTP server or KV store, fix a bottleneck, write up before/after
 
-## 7. Production context — month 12–13 (light, parallel)
+## 7. Production & platform — months 12–14
 - *Kubernetes Up & Running*; basic AWS
 - Container internals: Linux namespaces, cgroups, overlay filesystems
 - Networking for infra: DNS, load balancing, TLS basics
 - Observability: Prometheus metrics, logs, tracing basics
-- **Build:** deploy the KV store on Kubernetes with metrics
+- Infrastructure as code: Terraform (warm-up: recreate the `csapp` VM; then the cluster and its networking)
+- CI/CD: GitHub Actions that test the KV store, build an image, and push it to a registry
+- GitOps: deploy with Argo CD, so git is the source of truth for the cluster
+- **Build:** a Kubernetes operator for the KV store (Go + kubebuilder): a `KVCluster` resource that creates pods, forms the Raft cluster, and replaces failed members; deployed via the pipeline above, with metrics
 - No certs needed
 
-## 8. Real codebase & interviews — months 13–15
+## 8. Real codebase & interviews — months 14–16
 - Contribute to etcd (Go + Raft — direct fit), or Redis / Nginx
 - **Build:** merged bug fix or test improvement
 - Interview prep: coding (data structures and algorithms), C, Linux APIs, concurrency, networking, system design
 - ✅ Apply broadly
 
 ## Optional later
-MIT 6.1810 (xv6), Rust, C++, eBPF, container runtime
+MIT 6.1810 (xv6), Rust, C++, eBPF, container runtime; platform depth: Helm, service mesh, Backstage

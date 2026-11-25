@@ -1,0 +1,9 @@
+.DS_Store
+*.o
+*.a
+*.so
+*.out
+*.tar
+core
+core.*
+vgcore.*

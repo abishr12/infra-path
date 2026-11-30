@@ -1,4 +1,6 @@
-# Stage 1: C & computer systems
+# Stage 2: C & computer systems
+
+Moved after the shell stage (2026-11-30): practical work first, theory when it pays off.
 
 Textbook: *Computer Systems: A Programmer's Perspective*, 3rd ed. (avoid the Global Edition).
 Lectures: CMU 15-213, https://www.cs.cmu.edu/~213/ · Labs: https://csapp.cs.cmu.edu/3e/labs.html
@@ -8,9 +10,9 @@ Exit criteria: write C, debug it in gdb, read assembly, build a working allocato
 ## Progress
 
 - [x] Week 0: x86-64 VM, gcc/gdb/make/valgrind, lab handouts in `~/labs` on the VM
-- [ ] Data representation: CS:APP 2.1–2.4 · lectures: Overview, Bits Bytes & Integers, Floating Point
-  - [ ] Data Lab (36/36 on `btest`)
-  - [ ] Can explain two's complement, overflow and endianness without notes
+- [x] Data representation, first pass: read CS:APP 2.1–2.4 (2026-11-30)
+  - [ ] Review as needed: byte order (2.1.3), two's complement (2.2.3), signed vs. unsigned (2.2.5), overflow (2.3.2), negation (2.3.3)
+  - [ ] (optional) Data Lab (36/36 on `btest`)
 - [ ] Machine-level code: CS:APP 3.1–3.10 · 5 machine-level lectures
   - [ ] Bomb Lab
   - [ ] (optional) Attack Lab

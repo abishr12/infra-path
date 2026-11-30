@@ -2,16 +2,16 @@
 
 C-first systems foundations → distributed systems → production & platform. ~15–16 months at ~10 hrs/week. Advance on proficiency, not the calendar: move on only when you can build, explain, test, and debug the stage's project.
 
-## 1. C & computer systems — months 1–2
-- CMU 15-213 lectures + CS:APP ch. 2, 3, 7, parts of 9
-- Labs: Data Lab, Bomb Lab, Malloc Lab (Attack Lab optional)
-- **Build:** working memory allocator
-- Expect ~3 months at 10 hrs/week (Malloc Lab is big); advance on proficiency
+## 1. Linux systems programming — months 1–2
+- Practical first: build, then read just in time for each feature
+- *The Linux Programming Interface* (Kerrisk) and CS:APP ch. 8 as references; Linux System Programming (Udemy, Mohan M) optional — check reviews first
+- **Build:** Unix shell: job control via CS:APP Shell Lab (tshlab) and its trace tests, then extend it with redirection and pipes
 
-## 2. Linux systems programming — months 3–4
-- *The Linux Programming Interface* (Kerrisk) as the primary text; Linux System Programming (Udemy, Mohan M) optional — check reviews first
-- CS:APP ch. 8 (exceptional control flow) + 15-213 lectures on processes and signals
-- **Build:** Unix shell (pipes, redirection, background jobs), starting from CS:APP Shell Lab (tshlab) for its test harness
+## 2. C & computer systems — months 3–4
+- CMU 15-213 lectures + CS:APP ch. 3, 7, parts of 9; ch. 2 revisited as needed (first pass done)
+- Labs: Bomb Lab, Malloc Lab (Data Lab and Attack Lab optional)
+- **Build:** working memory allocator
+- May run to ~3 months at 10 hrs/week (Malloc Lab is big); advance on proficiency
 
 ## 3. Concurrency & OS — months 5–6
 - OSTEP: virtual memory + concurrency sections

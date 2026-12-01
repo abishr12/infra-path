@@ -7,6 +7,19 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - [stage-2-csapp/](stage-2-csapp/): CMU 15-213 / CS:APP labs
 - [career/](career/): target job postings and resume bullets
 
+## Progress
+
+**Current:** Stage 1 (Linux systems programming: build a shell) · M1 Shell Lab core
+**Next step:** run `./tshref` in `~/labs/shlab-handout` on the VM, then read `tsh.c` together
+
+- 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
+- 2026-11-25: Roadmap created; repo set up
+- 2026-11-30: CS:APP ch. 2 (data representation) first pass; switched to build-first order (shell before CS:APP labs)
+- 2026-12-01: M0 done: fork/exec/wait programs and a mini shell with `cd` and `exit` built-ins ([stage-1-shell/m0/](stage-1-shell/m0/))
+- 2026-12-01: Neovim + clangd on the VM; roadmap made lean (12 months) and job-focused, checked against 19 Bay Area infra/platform postings
+
+Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
+
 ## Dev environment
 
 Labs run on an x86-64 Ubuntu 24.04 VM on GCP (the Mac is Apple Silicon).

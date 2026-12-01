@@ -1,10 +1,11 @@
 # infra-path
 
-My self-study path to infrastructure software engineering: C and computer systems → Linux → concurrency → networking → distributed systems → performance → production & platform.
+My self-study path to infrastructure software engineering: Linux → C and computer systems → concurrency → networking → distributed systems → production & platform. Goal: conversational across systems, infra and platform, then deep dives by interest.
 
-- [roadmap.md](roadmap.md): the full plan (8 stages, ~15–16 months at ~10 hrs/week)
+- [roadmap.md](roadmap.md): the plan (7 stages, ~12 months at 2 hrs/day, 5 days/week)
 - [stage-1-shell/](stage-1-shell/): build a Unix shell, the current stage
 - [stage-2-csapp/](stage-2-csapp/): CMU 15-213 / CS:APP labs
+- [career/](career/): target job postings and resume bullets
 
 ## Dev environment
 

@@ -8,7 +8,7 @@ Done when your shell passes all 16 Shell Lab traces and runs `ls -l | grep foo >
 
 ## Milestones
 
-- [ ] **M0: processes warm-up.** Small programs that `fork`, `exec` and `wait`; predict their output before running.
+- [x] **M0: processes warm-up.** Small programs that `fork`, `exec` and `wait`; predict their output before running. Done 2026-12-01: `m0/` (fork1, fork2, exec1, mini shell with `cd` and `exit` built-ins).
   If stuck: CS:APP 8.4 · TLPI ch. 24–27
 - [ ] **M1: Shell Lab core.** `eval`, built-ins (`quit`, `jobs`, `bg`, `fg`), foreground/background jobs.
   If stuck: CS:APP 8.4–8.5 · TLPI ch. 34 (process groups, job control)

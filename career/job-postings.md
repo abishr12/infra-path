@@ -60,4 +60,11 @@ Snapshot: 2026-12-01, 19 postings confirmed open on Greenhouse/Ashby APIs or com
 
 ## Gaps vs. the roadmap
 
-See the comparison in the session notes of 2026-12-01; proposed roadmap changes are pending review.
+Applied to the roadmap on 2026-12-01:
+- Go from month 3 (Donovan & Kernighan), main language from Stage 4
+- Tests, Prometheus/OpenTelemetry observability and a design doc in every project from Stage 4
+- gRPC + Protobuf API for the KV store
+- Stage 6: SLOs and alerts, RBAC/secrets/mTLS, PostgreSQL failover drill
+- Deep dives: AI/GPU infrastructure, production networking (BGP, iptables)
+
+Still uncovered (low frequency, on-the-job learning): Salt/Ansible, Temporal/workflow engines, Ruby/TS-stack platform roles, hardware-level GPU debugging.

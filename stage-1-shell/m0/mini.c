@@ -9,7 +9,7 @@
 #define MAXARGS 64
 
 void sigchld_handler(int sig) {
-  pid_t pid = waitpid(-1, NULL, 0);
+  pid_t pid = waitpid(-1, NULL, WNOHANG);
   printf("reaped %d \n", pid);
 }
 

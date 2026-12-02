@@ -10,13 +10,14 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 ## Progress
 
 **Current:** Stage 1 (Linux systems programming: build a shell) · M1 Shell Lab core
-**Next step:** run `./tshref` in `~/labs/shlab-handout` on the VM, then read `tsh.c` together
+**Next step:** find the bug in mini.c's SIGCHLD handler (run `sleep 30 &`, then a foreground `ls`; why did `reaped -1` appear?), then start `eval` in `tsh.c`
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
 - 2026-11-30: CS:APP ch. 2 (data representation) first pass; switched to build-first order (shell before CS:APP labs)
 - 2026-12-01: M0 done: fork/exec/wait programs and a mini shell with `cd` and `exit` built-ins ([stage-1-shell/m0/](stage-1-shell/m0/))
 - 2026-12-01: Neovim + clangd on the VM; roadmap made lean (12 months) and job-focused, checked against 19 Bay Area infra/platform postings
+- 2026-12-02: Watched `tshref` (fg/bg, Ctrl-Z, jobs). Added M0.5 bridge after finding a gap between M0 and Shell Lab, and finished it: `&` in mini.c, made and inspected a zombie, `kill -STOP/-CONT/-INT` by hand, first SIGINT handler (`catch.c`), SIGCHLD reaper in mini.c
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

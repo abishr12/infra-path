@@ -3,11 +3,19 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include <string.h>
+#include <signal.h>
 
 #define MAXLINE 1024
 #define MAXARGS 64
 
+void sigchld_handler(int sig) {
+  pid_t pid = waitpid(-1, NULL, 0);
+  printf("reaped %d \n", pid);
+}
+
 int main (void)  {
+  signal(SIGCHLD, sigchld_handler);
+
   char line[MAXLINE];
   char *args[MAXARGS];
 
@@ -29,6 +37,12 @@ int main (void)  {
 
     if (n == 0) continue;
 
+    int bg = 0;
+    if (strcmp(args[n-1], "&") == 0) {
+      bg = 1;
+      args[n-1] = NULL;
+    }
+
     if (strcmp(args[0], "exit") == 0) break;
 
     if (strcmp(args[0], "cd") == 0) {
@@ -48,7 +62,10 @@ int main (void)  {
     }
 
     int status;
-    waitpid(pid, &status, 0);
+
+    if (bg == 0) {
+      waitpid(pid, &status, 0);
+    }
   }
 
   printf("\n");

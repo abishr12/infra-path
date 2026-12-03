@@ -10,7 +10,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 ## Progress
 
 **Current:** Stage 1 (Linux systems programming: build a shell) · M1 Shell Lab core
-**Next step:** open `~/labs/shlab-handout/tsh.c` and write `eval` (mini's fork/exec + `parseline` + `addjob`), using the design from M0.5: only `sigchld_handler` calls `waitpid`; `waitfg` reads the job list
+**Next step:** trace04 (background job): in `eval`, call `addjob` for every job and print `[jid] (pid) cmdline` for background ones; then trace05 (`jobs` built-in)
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
@@ -19,6 +19,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - 2026-12-01: Neovim + clangd on the VM; roadmap made lean (12 months) and job-focused, checked against 19 Bay Area infra/platform postings
 - 2026-12-02: Watched `tshref` (fg/bg, Ctrl-Z, jobs). Added M0.5 bridge after finding a gap between M0 and Shell Lab, and finished it: `&` in mini.c, made and inspected a zombie, `kill -STOP/-CONT/-INT` by hand, first SIGINT handler (`catch.c`), SIGCHLD reaper in mini.c
 - 2026-12-02: Found and fixed the blocking-handler bug (`waitpid(-1, NULL, 0)` froze mini until `sleep 30` ended → `WNOHANG`); saw why main and the handler racing to reap leads to tsh.c's design (only the handler reaps)
+- 2026-12-03: M1 started: learned the trace driver (`make testNN` vs `make rtestNN`); wrote `eval` v1 (parseline, fork, execve, exit on failure, temporary waitpid) and the `quit` built-in. Traces 01–03 pass ([stage-1-shell/m1/](stage-1-shell/m1/))
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

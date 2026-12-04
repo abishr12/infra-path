@@ -180,8 +180,18 @@ void eval(char *cmdline)
     exit(0);
   }
 
+  int state = bg ? BG : FG;
+  addjob(jobs,pid,state,cmdline);
+
+  int jid = pid2jid(pid);
+
   if (bg == 0) {
     waitpid(pid,NULL, 0);
+    deletejob(jobs,pid);
+  }
+
+  if (bg == 1) {
+    printf("[%d] (%d) %s", jid, pid,cmdline);
   }
 
 }

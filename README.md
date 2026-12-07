@@ -10,7 +10,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 ## Progress
 
 **Current:** Stage 1 (Linux systems programming: build a shell) · M1 Shell Lab core
-**Next step:** trace05 (`jobs` built-in): read back the job table that `eval` now fills
+**Next step:** `eval` and `sigchld_handler` both try to reap foreground children: make the race show itself, then fix it with `waitfg` so only the handler reaps
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
@@ -21,6 +21,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - 2026-12-02: Found and fixed the blocking-handler bug (`waitpid(-1, NULL, 0)` froze mini until `sleep 30` ended → `WNOHANG`); saw why main and the handler racing to reap leads to tsh.c's design (only the handler reaps)
 - 2026-12-03: M1 started: learned the trace driver (`make testNN` vs `make rtestNN`); wrote `eval` v1 (parseline, fork, execve, exit on failure, temporary waitpid) and the `quit` built-in. Traces 01–03 pass ([stage-1-shell/m1/](stage-1-shell/m1/))
 - 2026-12-04: trace04 passes: `eval` adds every job to the table (FG/BG state), prints `[jid] (pid) cmdline` for background jobs, and deletes foreground jobs after `waitpid`. Fixed hidden bugs: `addjob` returns 1, not the jid (→ `pid2jid`); a finished `echo` job stayed in the table; delete before wait; state 0/1 vs `FG`/`BG`. Clarified that `fork` returns the child's PID to the parent and 0 to the child
+- 2026-12-07: trace05 passes: `jobs` built-in (`listjobs`, return 1 so `eval` doesn't fork). Used `jobs` to find that finished background jobs stayed in the table as zombies; fixed with a first `sigchld_handler` (`waitpid(-1, NULL, WNOHANG)` + `deletejob`). Clarified `strcmp` 0 vs `builtin_cmd` 0, why built-ins can't be separate programs, and that `Signal()` registers the handler once
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

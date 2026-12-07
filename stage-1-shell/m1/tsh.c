@@ -261,6 +261,11 @@ int builtin_cmd(char **argv)
 {
   if (strcmp(argv[0], "quit") == 0) exit(0);
 
+  if (strcmp(argv[0], "jobs") == 0) {
+    listjobs(jobs);
+    return 1;
+  }
+
   return 0;
 }
 
@@ -293,7 +298,12 @@ void waitfg(pid_t pid)
  */
 void sigchld_handler(int sig) 
 {
-    return;
+  pid_t pid = waitpid(-1, NULL, WNOHANG);
+
+  if (pid > 0) {
+    deletejob(jobs,  pid);
+  }
+
 }
 
 /* 

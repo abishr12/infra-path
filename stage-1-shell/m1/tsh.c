@@ -186,8 +186,7 @@ void eval(char *cmdline)
   int jid = pid2jid(pid);
 
   if (bg == 0) {
-    waitpid(pid,NULL, 0);
-    deletejob(jobs,pid);
+    waitfg(pid);
   }
 
   if (bg == 1) {
@@ -282,7 +281,9 @@ void do_bgfg(char **argv)
  */
 void waitfg(pid_t pid)
 {
-    return;
+  while(fgpid(jobs) == pid) {
+    sleep(1);
+  }
 }
 
 /*****************
@@ -299,9 +300,8 @@ void waitfg(pid_t pid)
 void sigchld_handler(int sig) 
 {
   pid_t pid = waitpid(-1, NULL, WNOHANG);
-
   if (pid > 0) {
-    deletejob(jobs,  pid);
+    deletejob(jobs, pid);
   }
 
 }

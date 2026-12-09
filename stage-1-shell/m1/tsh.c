@@ -299,8 +299,12 @@ void waitfg(pid_t pid)
  */
 void sigchld_handler(int sig) 
 {
-  pid_t pid = waitpid(-1, NULL, WNOHANG);
+  int status;
+  pid_t pid = waitpid(-1, &status, WNOHANG);
   if (pid > 0) {
+    if (WIFSIGNALED(status) == 1) {
+    printf("Job [%d] (%d) terminated by signal %d\n", pid2jid(pid), pid, WTERMSIG(status));
+    }
     deletejob(jobs, pid);
   }
 
@@ -313,7 +317,10 @@ void sigchld_handler(int sig)
  */
 void sigint_handler(int sig) 
 {
-    return;
+  pid_t pid = fgpid(jobs);
+  if (pid > 0) {
+    kill(pid, SIGINT);
+  }
 }
 
 /*

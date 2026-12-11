@@ -173,7 +173,9 @@ void eval(char *cmdline)
   if (builtin_cmd(argv) != 0) return;
 
   pid_t pid = fork();
+  setpgid(0, 0);
 
+  // Parent Process
   if (pid == 0) {
     execve(argv[0], argv, environ);
     printf("%s: Command not found\n", argv[0]);
@@ -300,12 +302,19 @@ void waitfg(pid_t pid)
 void sigchld_handler(int sig) 
 {
   int status;
-  pid_t pid = waitpid(-1, &status, WNOHANG);
+  pid_t pid = waitpid(-1, &status, WNOHANG | WUNTRACED);
   if (pid > 0) {
-    if (WIFSIGNALED(status) == 1) {
-    printf("Job [%d] (%d) terminated by signal %d\n", pid2jid(pid), pid, WTERMSIG(status));
+    if (WIFSTOPPED(status)) {
+      struct job_t *job = getjobpid(jobs,pid);
+      job->state = ST;
+      printf("Job [%d] (%d) terminated by signal %d\n", pid2jid(pid), pid, WTERMSIG(status));
+    } else {
+
+      if (WIFSIGNALED(status) == 1) {
+      printf("Job [%d] (%d) terminated by signal %d\n", pid2jid(pid), pid, WTERMSIG(status));
+      }
+      deletejob(jobs, pid);
     }
-    deletejob(jobs, pid);
   }
 
 }
@@ -330,7 +339,10 @@ void sigint_handler(int sig)
  */
 void sigtstp_handler(int sig) 
 {
-    return;
+  pid_t pid = fgpid(jobs);
+  if (pid > 0) {
+    kill(pid, SIGTSTP);
+  }
 }
 
 /*********************

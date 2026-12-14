@@ -173,10 +173,10 @@ void eval(char *cmdline)
   if (builtin_cmd(argv) != 0) return;
 
   pid_t pid = fork();
-  setpgid(0, 0);
 
-  // Parent Process
+  // Child Process
   if (pid == 0) {
+    setpgid(0, 0);
     execve(argv[0], argv, environ);
     printf("%s: Command not found\n", argv[0]);
     exit(0);
@@ -267,6 +267,11 @@ int builtin_cmd(char **argv)
     return 1;
   }
 
+  if (strcmp(argv[0], "bg") == 0) {
+    do_bgfg(argv);
+    return 1;
+  }
+
   return 0;
 }
 
@@ -275,7 +280,11 @@ int builtin_cmd(char **argv)
  */
 void do_bgfg(char **argv) 
 {
-    return;
+  int jid = atoi(&argv[1][1]);
+  struct job_t *job = getjobjid(jobs, jid);
+  printf("[%d] (%d) %s", job->jid, job->pid, job->cmdline);
+  kill(job->pid, SIGCONT);
+  job->state = BG;
 }
 
 /* 
@@ -307,7 +316,7 @@ void sigchld_handler(int sig)
     if (WIFSTOPPED(status)) {
       struct job_t *job = getjobpid(jobs,pid);
       job->state = ST;
-      printf("Job [%d] (%d) terminated by signal %d\n", pid2jid(pid), pid, WTERMSIG(status));
+      printf("Job [%d] (%d) stopped by signal %d\n", pid2jid(pid), pid, WSTOPSIG(status));
     } else {
 
       if (WIFSIGNALED(status) == 1) {

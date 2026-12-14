@@ -35,6 +35,19 @@ Snapshot: 2026-12-01, 19 postings confirmed open on Greenhouse/Ashby APIs or com
 | 18 | Anthropic | Staff+ SWE, Platform | Staff+, 8+ yrs | Python, Go or Rust | service architecture, networking, multi-cloud, Kubernetes | $405K–485K |
 | 19 | OpenAI | SWE, Platform Systems | Senior | — | failure detection, tracing/profiling for training jobs, OS, networking, concurrency | $380K–500K |
 
+### Remote: Railway (added 2026-12-09)
+
+Not part of the Bay Area snapshot, so not counted in the patterns below. Railway runs its own cloud on bare metal; both roles are remote (anywhere) and senior. Source: [railway.com/careers](https://railway.com/careers).
+
+| # | Company | Title | Level | Languages | Key skills | Base salary |
+|---|---|---|---|---|---|---|
+| R1 | Railway | [Senior Infra Engineer: Platform](https://railway.com/careers/infra-platform) | Senior | Go | gRPC, Postgres, **OS primitives (syscalls, cgroups)**, on-call 1–2 weeks/quarter, monitoring/alerts/dashboards, RFCs; go deep in 1–2 of: networking (eBGP/eBPF, WireGuard), orchestration (runtimes, hypervisors), observability (Vector, VictoriaMetrics, ClickHouse), storage (ZFS, Ceph), OCI builds (BuildKit, overlayfs), datacenters | Not stated |
+| R2 | Railway | [Senior Infra Engineer: Orchestration](https://railway.com/careers/platform-engineer-orchestration) | Senior | Go or Rust | homegrown orchestrator for clusters, containers and VMs; bin packing; scale to zero; gRPC services; Terraform + Ansible; distributed systems; design docs | Not stated |
+
+- **Take-home (Platform):** "Architect a Container Provisioning Engine to power something like Railway", then a 60-minute session building on it. Stage 6's toy container and the operator are the small version of this.
+- **Roadmap fit:** Stage 1 (syscalls), Stages 4–6 (Go, gRPC, Postgres, metrics, Kubernetes, Terraform). Not covered: Ansible, eBPF as a core skill, Rust.
+- **Other Railway infra openings (same date):** Networking, Storage, Observability, Compute, Datacenters, Baremetal Orchestration.
+
 ## Patterns (out of 19)
 
 - **Languages:** Go 11, Python 10, C/C++ 5, TS/JS 5, Rust 3, Java 3

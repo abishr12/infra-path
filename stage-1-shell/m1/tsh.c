@@ -267,7 +267,7 @@ int builtin_cmd(char **argv)
     return 1;
   }
 
-  if (strcmp(argv[0], "bg") == 0) {
+  if (strcmp(argv[0], "bg") == 0 ||strcmp(argv[0], "fg") == 0 ) {
     do_bgfg(argv);
     return 1;
   }
@@ -284,7 +284,12 @@ void do_bgfg(char **argv)
   struct job_t *job = getjobjid(jobs, jid);
   printf("[%d] (%d) %s", job->jid, job->pid, job->cmdline);
   kill(job->pid, SIGCONT);
-  job->state = BG;
+  if (strcmp(argv[0], "bg") == 0) {
+    job->state = BG;
+  } else {
+    job->state = FG;
+    waitfg(job->pid);
+  }
 }
 
 /* 

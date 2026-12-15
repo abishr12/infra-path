@@ -18,7 +18,7 @@ Done when your shell passes all 16 Shell Lab traces and runs `ls -l | grep foo >
 
   After this, `mini.c` is a small `tsh.c`, and M1 is "do it properly, with a job list".
   If stuck: CS:APP 8.4–8.5 · TLPI ch. 20, 26
-- [ ] **M1: Shell Lab core.** `eval`, built-ins (`quit`, `jobs`, `bg`, `fg`), foreground/background jobs.
+- [x] **M1: Shell Lab core.** `eval`, built-ins (`quit`, `jobs`, `bg`, `fg`), foreground/background jobs. Done 2026-12-15 in `m1/tsh.c`.
   If stuck: CS:APP 8.4–8.5 · TLPI ch. 34 (process groups, job control)
 - [ ] **M2: Shell Lab signals.** `SIGCHLD`, `SIGINT`, `SIGTSTP` handlers; no races; all 16 traces match `tshref`.
   If stuck: CS:APP 8.5 · TLPI ch. 20–22

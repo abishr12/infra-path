@@ -166,16 +166,22 @@ int main(int argc, char **argv)
 void eval(char *cmdline) 
 {
   char *argv[MAXARGS];
+  sigset_t mask, prev_mask;
 
   int bg = parseline(cmdline, argv);
 
   if (argv[0] == NULL) return;
   if (builtin_cmd(argv) != 0) return;
 
+  sigemptyset(&mask);
+  sigaddset(&mask, SIGCHLD);
+  sigprocmask(SIG_BLOCK, &mask, &prev_mask);
+
   pid_t pid = fork();
 
   // Child Process
   if (pid == 0) {
+    sigprocmask(SIG_SETMASK, &prev_mask, NULL);
     setpgid(0, 0);
     execve(argv[0], argv, environ);
     printf("%s: Command not found\n", argv[0]);
@@ -186,6 +192,7 @@ void eval(char *cmdline)
   addjob(jobs,pid,state,cmdline);
 
   int jid = pid2jid(pid);
+  sigprocmask(SIG_SETMASK, &prev_mask, NULL);
 
   if (bg == 0) {
     waitfg(pid);
@@ -295,9 +302,9 @@ void do_bgfg(char **argv)
     printf("Job not found\n");
     return;
   }
-  printf("[%d] (%d) %s", job->jid, job->pid, job->cmdline);
   kill(-(job->pid), SIGCONT);
   if (strcmp(argv[0], "bg") == 0) {
+    printf("[%d] (%d) %s", job->jid, job->pid, job->cmdline);
     job->state = BG;
   } else {
     job->state = FG;
@@ -329,8 +336,10 @@ void waitfg(pid_t pid)
 void sigchld_handler(int sig) 
 {
   int status;
-  pid_t pid = waitpid(-1, &status, WNOHANG | WUNTRACED);
-  if (pid > 0) {
+  pid_t pid;  
+
+  while  ((pid = waitpid(-1, &status, WNOHANG | WUNTRACED))
+ > 0) {
     if (WIFSTOPPED(status)) {
       struct job_t *job = getjobpid(jobs,pid);
       job->state = ST;

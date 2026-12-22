@@ -10,7 +10,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 ## Progress
 
 **Current:** Stage 1 · M2 Shell Lab signals
-**Next step:** Read `trace15.txt`, predict what the shell will do, then compare `make test15` with `make rtest15`.
+**Next step:** Rerun traces 01–16 after the signal fixes. Compare job behavior with `tshref` and ignore wording differences.
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
@@ -28,6 +28,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - 2026-12-14: trace08 and trace09 pass (traces 01–09 match `tshref`). trace08: the stopped message now uses `WSTOPSIG` (`stopped by signal 20`), and `setpgid(0, 0)` moved inside the child's `if (pid == 0)` block so only the child changes group. trace09: `bg` built-in. `builtin_cmd` hands over to `do_bgfg`, which turns `%2` into 2 (`atoi(&argv[1][1])`), finds the row (`getjobjid`), sends `SIGCONT`, sets the row to `BG` and prints `[jid] (pid) cmdline` (Claude added that print line on request). Clarified: `status` holds different fields for killed and stopped children, so `WTERMSIG` on a stopped child gives junk (127); signal numbers (SIGINT 2, SIGTSTP 20); inside `if (pid == 0)` is the child and after it is the parent; a string is passed as the address of its first char and `atoi` reads until the first non-digit; `getjobjid` returns the address of the real row, so it needs `struct job_t *` and `->`; `SIGINT` sent to a stopped process waits until it's continued; the kernel's state and tsh's table are updated separately
 - 2026-12-15: Finished M1. Both `bg` and `fg` send `SIGCONT`. Setting `FG` before calling `waitfg` makes the shell wait until the job stops or exits. Rechecked trace09 and verified trace10 showed a stopped job after Ctrl-Z and an empty table after the second `fg`. Kept the shared print by choice, so trace10 has two extra lines compared with `tshref`. Revisit this for M2's output checks.
 - 2026-12-21: Started M2 ([snapshot](stage-1-shell/m2/tsh.c)). Verified traces 11–13 with `ps`. Ctrl-C, Ctrl-Z and `SIGCONT` now reach the whole job through its negative process group ID. Trace14 completes without crashing. `fg` and `bg` check for missing arguments and failed lookups and accept both PIDs and %jobids. Confirmed `fg` with a live PID. Still open: `atoi` accepts partial numbers like `5a`, error messages differ from `tshref`, and `fg` prints an extra line.
+- 2026-12-22: Trace 15 matched job behavior after moving the print into `bg`. Trace 16 matched apart from PIDs. Blocked `SIGCHLD` around `fork` and job registration, restored both masks, and looped over `waitpid`. Paused the shell until three children became zombies, then verified that resuming it cleared all three and left `jobs` empty.
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

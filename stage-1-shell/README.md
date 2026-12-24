@@ -22,7 +22,7 @@ Done when your shell passes all 16 Shell Lab traces and runs `ls -l | grep foo >
   If stuck: CS:APP 8.4–8.5 · TLPI ch. 34 (process groups, job control)
 - [x] **M2: Shell Lab signals.** `SIGCHLD`, `SIGINT`, `SIGTSTP` handlers; no races; all 16 traces match `tshref`. Job behavior verified 2026-12-23. Error wording differs in traces 14 and 15.
   If stuck: CS:APP 8.5 · TLPI ch. 20–22
-- [ ] **M3: redirection.** `<`, `>`, `>>` with `open` + `dup2`. Verified `>` and `>>` in `m3/tsh.c` on 2026-12-23. Next up is `<`.
+- [x] **M3: redirection.** `<`, `>`, `>>` with `open` + `dup2`. Verified all three individually in `m3/tsh.c` on 2026-12-24. The parser handles one redirection per command.
   If stuck: TLPI ch. 4–5
 - [ ] **M4: pipes.** `cmd1 | cmd2 | ...` with `pipe` + `dup2`; whole pipeline in one process group.
   If stuck: TLPI ch. 44

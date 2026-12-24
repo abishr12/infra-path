@@ -170,6 +170,7 @@ void eval(char *cmdline)
   sigset_t mask, prev_mask;
   int i = 0;
   char *outfile = NULL;
+  char *infile = NULL;
   int flag = O_WRONLY | O_CREAT | O_TRUNC;
 
   int bg = parseline(cmdline, argv);
@@ -177,11 +178,20 @@ void eval(char *cmdline)
   if (argv[0] == NULL) return;
   
   while (argv[i] != NULL) {
-    if (strcmp(argv[i], ">") == 0 || strcmp(argv[i], ">>") == 0) {
+    if (strcmp(argv[i], ">") == 0 || strcmp(argv[i], ">>") == 0 || strcmp(argv[i], "<") == 0) {
       if (strcmp(argv[i], ">>") == 0) {
        flag = O_WRONLY | O_CREAT | O_APPEND;
+       outfile = argv[i + 1];
       } 
-      outfile = argv[i + 1];
+
+      if (strcmp(argv[i], ">") == 0) {
+        outfile = argv[i + 1];
+      } 
+      if (strcmp(argv[i], "<") == 0) {
+       flag = O_RDONLY;
+       infile = argv[i + 1];
+      } 
+
       argv[i] = NULL;
       break;
     }
@@ -205,6 +215,13 @@ void eval(char *cmdline)
       dup2(fd, STDOUT_FILENO);
       close(fd);
     }
+
+    if (infile != NULL) {
+      int fd = open(infile, flag);
+      dup2(fd, STDIN_FILENO);
+      close(fd);
+    }
+
     execve(argv[0], argv, environ);
     printf("%s: Command not found\n", argv[0]);
     exit(0);

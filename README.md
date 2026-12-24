@@ -9,8 +9,8 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 
 ## Progress
 
-**Current:** Stage 1 · M3 Shell redirection
-**Next step:** Implement input redirection (`<`) and test it with `/bin/cat < input.txt`.
+**Current:** Stage 1 · M3 Shell redirection complete
+**Next step:** M4 pipes. Try `/bin/echo hello | /usr/bin/wc -c` in Bash and predict which file descriptors connect the two commands.
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
@@ -30,6 +30,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - 2026-12-21: Started M2 ([snapshot](stage-1-shell/m2/tsh.c)). Verified traces 11–13 with `ps`. Ctrl-C, Ctrl-Z and `SIGCONT` now reach the whole job through its negative process group ID. Trace14 completes without crashing. `fg` and `bg` check for missing arguments and failed lookups and accept both PIDs and %jobids. Confirmed `fg` with a live PID. Still open: `atoi` accepts partial numbers like `5a`, error messages differ from `tshref`, and `fg` prints an extra line.
 - 2026-12-22: Trace 15 matched job behavior after moving the print into `bg`. Trace 16 matched apart from PIDs. Blocked `SIGCHLD` around `fork` and job registration, restored both masks, and looped over `waitpid`. Paused the shell until three children became zombies, then verified that resuming it cleared all three and left `jobs` empty.
 - 2026-12-23: Verified job behavior against `tshref.out` for all 16 traces. Error wording differs in 14 and 15. Practiced `open`, `dup2` and `close` in [redirect.c](stage-1-shell/m0/redirect.c), then implemented `>` and `>>` in [tsh.c](stage-1-shell/m3/tsh.c). Verified overwrite, append and normal terminal output in one session.
+- 2026-12-24: Finished M3 in [tsh.c](stage-1-shell/m3/tsh.c). Added `<` and fixed `>>` by saving the output filename for append. Verified that `cat` read `hello world`, `>` replaced existing text, `>>` kept both lines, and the next command printed to the terminal.
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

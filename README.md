@@ -9,8 +9,8 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 
 ## Progress
 
-**Current:** Stage 1 · M4 pipes in progress
-**Next step:** Close the child's unused read end in [pipes.c](stage-1-shell/m0/pipes.c). Then use `pipe` and `dup2` to run `/bin/echo hello | /usr/bin/wc -c` in C.
+**Current:** Stage 1 · M4 pipes in progress. The standalone two-child pipeline works.
+**Next step:** In `tsh.c`, inspect what `parseline` puts in `argv` for `/bin/echo hello | /usr/bin/wc -c`. Split the arguments at `|` so each command has its own argument list.
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
@@ -32,6 +32,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - 2026-12-23: Verified job behavior against `tshref.out` for all 16 traces. Error wording differs in 14 and 15. Practiced `open`, `dup2` and `close` in [redirect.c](stage-1-shell/m0/redirect.c), then implemented `>` and `>>` in [tsh.c](stage-1-shell/m3/tsh.c). Verified overwrite, append and normal terminal output in one session.
 - 2026-12-24: Finished M3 in [tsh.c](stage-1-shell/m3/tsh.c). Added `<` and fixed `>>` by saving the output filename for append. Verified that `cat` read `hello world`, `>` replaced existing text, `>>` kept both lines, and the next command printed to the terminal.
 - 2026-12-28: Started M4 in [pipes.c](stage-1-shell/m0/pipes.c). Created a pipe before `fork` so the child could send `hello` to the parent. Saw `read` block until the child wrote. In a second-read experiment, the parent hung after the child exited because it still held a write end open. Closing that end let the second read return 0 (EOF).
+- 2026-12-29: Built `/bin/echo hello | /usr/bin/wc -c` in [pipes.c](stage-1-shell/m0/pipes.c) with one child per command. Used `strace` to spot that the writer closed its pipe end before `dup2`. After the fix, `wc` printed `6`. The parent closed both ends before waiting and reaped both children, even though `echo` exited first.
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

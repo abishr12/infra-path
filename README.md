@@ -9,8 +9,8 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 
 ## Progress
 
-**Current:** Stage 1 · M4 pipes in progress. The standalone two-child pipeline works.
-**Next step:** In `tsh.c`, inspect what `parseline` puts in `argv` for `/bin/echo hello | /usr/bin/wc -c`. Split the arguments at `|` so each command has its own argument list.
+**Current:** Stage 1 · M4 pipes in progress. [tsh.c](stage-1-shell/m4/tsh.c) runs two commands through a pipe and records both PIDs in one job. The prompt can return while the second child is still running.
+**Next step:** In `getjobpid()`, find the job by either child's PID. In `sigchld_handler()`, remove the exited PID from the array and delete the job only when the last child exits. Test both exit orders with `/bin/echo hello | /bin/sleep 2` and `/bin/sleep 2 | /bin/true`.
 
 - 2026-11-23: Week 0: x86-64 VM on GCP, gcc/gdb/make/valgrind, CS:APP lab handouts
 - 2026-11-25: Roadmap created; repo set up
@@ -33,6 +33,7 @@ My self-study path to infrastructure software engineering: Linux → C and compu
 - 2026-12-24: Finished M3 in [tsh.c](stage-1-shell/m3/tsh.c). Added `<` and fixed `>>` by saving the output filename for append. Verified that `cat` read `hello world`, `>` replaced existing text, `>>` kept both lines, and the next command printed to the terminal.
 - 2026-12-28: Started M4 in [pipes.c](stage-1-shell/m0/pipes.c). Created a pipe before `fork` so the child could send `hello` to the parent. Saw `read` block until the child wrote. In a second-read experiment, the parent hung after the child exited because it still held a write end open. Closing that end let the second read return 0 (EOF).
 - 2026-12-29: Built `/bin/echo hello | /usr/bin/wc -c` in [pipes.c](stage-1-shell/m0/pipes.c) with one child per command. Used `strace` to spot that the writer closed its pipe end before `dup2`. After the fix, `wc` printed `6`. The parent closed both ends before waiting and reaped both children, even though `echo` exited first.
+- 2026-12-30: Added a two-command pipeline to [tsh.c](stage-1-shell/m4/tsh.c). Closing both pipe ends in the parent after the second fork let `wc -c` print `6` before the shell exited. Verified the shared process group with `ps` and both PIDs in one job with `gdb`.
 
 Update this at the end of each session: current milestone, next step, and a dated line for anything finished.
 

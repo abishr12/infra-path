@@ -44,9 +44,24 @@ Not part of the Bay Area snapshot, so not counted in the patterns below. Railway
 | R1 | Railway | [Senior Infra Engineer: Platform](https://railway.com/careers/infra-platform) | Senior | Go | gRPC, Postgres, **OS primitives (syscalls, cgroups)**, on-call 1–2 weeks/quarter, monitoring/alerts/dashboards, RFCs; go deep in 1–2 of: networking (eBGP/eBPF, WireGuard), orchestration (runtimes, hypervisors), observability (Vector, VictoriaMetrics, ClickHouse), storage (ZFS, Ceph), OCI builds (BuildKit, overlayfs), datacenters | Not stated |
 | R2 | Railway | [Senior Infra Engineer: Orchestration](https://railway.com/careers/platform-engineer-orchestration) | Senior | Go or Rust | homegrown orchestrator for clusters, containers and VMs; bin packing; scale to zero; gRPC services; Terraform + Ansible; distributed systems; design docs | Not stated |
 
-- **Take-home (Platform):** "Architect a Container Provisioning Engine to power something like Railway", then a 60-minute session building on it. Stage 6's toy container and the operator are the small version of this.
+- **Take-home (Platform):** "Architect a Container Provisioning Engine to power something like Railway", then a 60-minute session building on it. Stage 6's container exercise and the optional operator are the small version of this.
 - **Roadmap fit:** Stage 1 (syscalls), Stages 4–6 (Go, gRPC, Postgres, metrics, Kubernetes, Terraform). Not covered: Ansible, eBPF as a core skill, Rust.
 - **Other Railway infra openings (same date):** Networking, Storage, Observability, Compute, Datacenters, Baremetal Orchestration.
+
+### Los Angeles — Revel (added 2026-12-22)
+
+Full-time, on-site in Los Angeles. Excluded from the Bay Area counts below.
+
+| # | Company | Title | Level | Languages | Key skills | Base salary |
+|---|---|---|---|---|---|---|
+| LA1 | Revel | [Backend Engineer, Rust (Mid-Senior)](https://jobs.ashbyhq.com/revel/80162ebb-d0d8-4466-b873-830d3fbf876f) | Senior, 7+ yrs | Rust or strong C++ with interest in learning Rust | concurrency, networking, real-time messaging, runtime development, latency analysis | Not stated |
+
+Revel builds software that operators use to control industrial hardware. This engineer works on the runtime that executes RevelCode control programs, the messaging system that carries commands and live sensor readings, and the APIs operators use to configure, deploy and monitor equipment.
+
+The team decides what happens when a connection drops and how to recover when repeating a command could have physical consequences. Engineers trace delays and throughput issues across the runtime and services, work with embedded engineers on device drivers, and help frontend and product teams design operator workflows. Some installations run without internet access.
+
+- **Experience.** Revel asks for seven years in backend or systems engineering, including production work with concurrency, networking and message delivery or streaming. Industrial hardware, IoT, real-time systems and offline deployments are pluses. The posting lists ITAR eligibility requirements.
+- **Roadmap fit.** Stages 3–5 cover concurrency, network transport and failure recovery. Rust, real-time runtimes and hardware interfaces are natural deep dives after Stage 4.
 
 ## Patterns (out of 19)
 
@@ -79,5 +94,10 @@ Applied to the roadmap on 2026-12-01:
 - gRPC + Protobuf API for the KV store
 - Stage 6: SLOs and alerts, RBAC/secrets/mTLS, PostgreSQL failover drill
 - Deep dives: AI/GPU infrastructure, production networking (BGP, iptables)
+
+December 15 revision based on the same snapshot
+
+- Stage 2 introduces Go tests and CI. Stage 4 adds PostgreSQL, Docker, Kubernetes, dashboards and rollback practice.
+- Stage 6 centers on self-service deployments and incident response. The custom operator, advanced GitOps, mTLS and PostgreSQL failover are optional.
 
 Still uncovered (low frequency, on-the-job learning): Salt/Ansible, Temporal/workflow engines, Ruby/TS-stack platform roles, hardware-level GPU debugging.

@@ -7,3 +7,4 @@
 core
 core.*
 vgcore.*
+.claude/settings.local.json

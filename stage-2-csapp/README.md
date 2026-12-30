@@ -2,7 +2,8 @@
 
 Moved after the shell stage (2026-11-30): practical work first, theory when it pays off.
 
-Textbook: *Computer Systems: A Programmer's Perspective*, 3rd ed. (avoid the Global Edition).
+For now, use the [local Global Edition](../README.md#local-books-by-stage) of *Computer Systems: A Programmer's Perspective*, 3rd ed.
+
 Lectures: CMU 15-213, https://www.cs.cmu.edu/~213/ · Labs: https://csapp.cs.cmu.edu/3e/labs.html
 
 Exit criteria: debug C in gdb, read assembly, build a working allocator. Lean plan (2026-12-01): Data Lab, Attack Lab and in-depth linking/virtual memory moved to the roadmap's Deep dives.
@@ -21,5 +22,11 @@ Exit criteria: debug C in gdb, read assembly, build a working allocator. Lean pl
 - [ ] Malloc Lab: implicit → explicit free lists (virtual memory: CS:APP 9.9 as needed)
   - [ ] Can explain what happens on `malloc(32)`
   - [ ] Passes all traces; design trade-offs written up
+
+## Go alongside the C labs
+
+- [ ] Build a small Go CLI, such as a JSON log parser.
+- [ ] Test valid and malformed input with `go test ./...`.
+- [ ] Run the tests on every push with GitHub Actions. Check that a failing test blocks a green build, then fix it.
 
 Notes go in [notes/](notes/).

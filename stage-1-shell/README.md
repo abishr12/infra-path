@@ -29,3 +29,15 @@ Done when your shell passes all 16 Shell Lab traces and runs `ls -l | grep foo >
 - [ ] **M5: show it off.** A short demo script or recording of your shell doing real work; jot down the bugs that bit you in `notes/`.
 
 Code lives on the VM in `~/labs/shlab-handout/`; copy `tsh.c` back here when you finish each milestone.
+
+## Optional practice after the demo
+
+Before exercise 44-1, [assess readiness](../roadmap.md#optional-practice-from-the-local-books) using prior work on these skills. Ask about anything still unclear.
+
+- Trace which pipe ends each process has after `fork`, `dup2` and `close` in [pipes.c](m0/pipes.c).
+- Predict when `read` returns bytes, blocks, reports EOF or fails. Explain how the order of reads, writes, closes and `waitpid` can leave processes waiting on each other.
+- In a small standalone example, uppercase only the bytes actually read with `toupper`. Handle a short read or write and explain how to tell when a full reply has arrived.
+
+**Kerrisk, TLPI exercise 44-1 · Two-way pipes.** In a standalone program, have the parent send input to a child through one pipe. Have the child return uppercase text through a second pipe. Try two lines, then send EOF with Ctrl-D on an empty line. Check that both replies arrive and both processes exit.
+
+Before running it, predict what happens if the parent keeps a copy of the reply pipe’s write end open. Compare that with the second `read` that hung in `m0/pipes.c`.

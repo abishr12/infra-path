@@ -1,11 +1,38 @@
 # infra-path
 
-My self-study path to infrastructure software engineering: Linux → C and computer systems → concurrency → networking → distributed systems → production & platform. Goal: conversational across systems, infra and platform, then deep dives by interest.
+My self-study path to infrastructure software engineering: Linux → C and computer systems → concurrency → networking → distributed systems → production & platform. Goal: conversational across systems, infra and platform, then deep dives by interest. I prefer spiral learning. I revisit fundamentals in new projects, going deeper each time.
 
-- [roadmap.md](roadmap.md): the plan (7 stages, ~12 months at 2 hrs/day, 5 days/week)
+- [roadmap.md](roadmap.md): the plan (7 overlapping stages, 12–18 months at 2 hrs/day, 5 days/week)
 - [stage-1-shell/](stage-1-shell/): build a Unix shell, the current stage
 - [stage-2-csapp/](stage-2-csapp/): CMU 15-213 / CS:APP labs
-- [career/](career/): target job postings and resume bullets
+- [career/](career/): [career interests quiz](career/interests.md), target job postings and resume bullets
+
+## Local reference books
+
+Tutors can consult books in `~/repos/eng-reading/` when a project raises a question. Check there before asking for an upload. Michael Kerrisk’s *The Linux Programming Interface* (TLPI) is at `~/repos/eng-reading/Linux/The Linux Programming Interface-Michael Kerrisk.pdf`.
+
+### Local books by stage
+
+Paths below are relative to `~/repos/eng-reading/`. Use these when a project raises a question. There's no assigned reading.
+
+- **[Stage 2](stage-2-csapp/README.md).** Use the local Global Edition of [CS:APP](https://csapp.cs.cmu.edu/3e/home.html) for now (`general/Computer Systems A Programmers Perspective (3rd).pdf`). Chapters 3, 7 and 9 cover assembly, linking and memory allocation.
+- **Stages 2–3.** Use `general/Operating Systems - Three Easy Pieces.pdf` for memory allocation, locks and condition variables.
+- **Stages 2–4 and 6.** Use `Go/The.Go.Programming.Language.pdf` for the CLI, worker pool and echo server. Revisit chapter 11 for tests, benchmarks and profiling.
+- **Stages 3–4.** Use chapter 4 of `Go/Concurrency in Go.pdf` when a worker stays blocked after cancellation. Check which goroutines exit when a client disconnects.
+- **Stage 4.** Start with `general/Beej - Guide to Network Programming.pdf`, sections 5.7 and 6.1–6.2. Compare what happens when a TCP peer closes its connection with the shell experiment where a pipe reader waited for EOF.
+- **Stage 4.** Use Adam Woodbeck’s *Network Programming with Go* in `Go/` for the Go server, especially connection deadlines and cancellation when a client is slow.
+- **Stage 5.** Use `general/Understanding Distributed Systems 2nd edition.pdf` for leader election and `general/Designing Data Intensive Applications.pdf` for storage, replication and consensus.
+
+### Optional books to add
+
+Check `~/repos/eng-reading/` again before requesting a copy.
+
+1. **Stages 4 and 6 · [Systems Performance: Enterprise and the Cloud](https://www.brendangregg.com/systems-performance-2nd-edition-book.html), 2nd ed.** by Brendan Gregg. Use it to investigate rising latency under load and measure whether a fix helped.
+2. **Stage 4 · [Let’s Go Further](https://lets-go-further.alexedwards.net/)** by Alex Edwards. First choice for an additional Go book. Use it for the PostgreSQL API, connection pool metrics and graceful shutdown.
+
+For later projects, [Release It!](https://pragprog.com/titles/mnee2/release-it-second-edition/) covers failure drills, [Kubernetes in Action](https://www.manning.com/books/kubernetes-in-action-second-edition) supports the deployment CLI, and [Database Internals](https://www.databass.dev/) is useful for the optional storage engine.
+
+Online practice includes [Kurose and Ross’s Wireshark labs](https://gaia.cs.umass.edu/kurose_ross/wireshark.php) for inspecting TCP traffic and [The Site Reliability Workbook](https://sre.google/workbook/table-of-contents/) for turning a service objective into an alert.
 
 ## Progress
 

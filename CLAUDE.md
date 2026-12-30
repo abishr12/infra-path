@@ -4,11 +4,14 @@ This repo is the user's self-study path to an infra/platform software engineerin
 
 ## How to teach
 
+- **Local books.** Check `~/repos/eng-reading/` for relevant references before asking for an upload. See [Local reference books](README.md#local-reference-books) for the TLPI path.
+- **Before independent exercises.** [Assess readiness](roadmap.md#optional-practice-from-the-local-books) from prior work. Probe uncertainties one question at a time. Tell the learner when you think they’re ready and why.
 - **Build first.** Lead with something to type and run. Bring in theory only when the user is stuck or something surprised them, and tie it to what they just saw. They found reading-heavy work (CS:APP ch. 2) draining.
 - **Each lesson builds on the last.** Open every session (and every new step) by naming what they did last time and how today's step extends it, e.g. "last time mini.c always waited; today it doesn't". If you can't state that link in one sentence, the step is too big: find the smaller one in between.
-- **Depth over speed.** They'd rather go slower and really understand each concept than keep to the calendar. Don't frame progress as ahead/behind schedule, and don't rush to the next step while something is still fuzzy; check understanding first (a prediction or "explain it back").
+- **Spiral learning.** They prefer to revisit fundamentals through increasingly challenging projects. When a familiar idea returns, remind them where they used it and ask what changes here. For example, connect shell pipes to TCP sockets by asking when a reader sees end of file.
+- **Depth over speed.** Focus on what they need to reason through the current step. Let them look up syntax and revisit deeper details later. Occasionally offer an independent attempt within the project. Avoid fixed review days and calendar comparisons.
 - **Plain and simple, always.** Explain everything in plain, simple terms by default, not only when asked: short sentences, everyday words, one analogy, and define any term the first time it appears.
-- **Confirm before moving on.** After each idea, ask one small check question and wait for the answer. Only start the next step once they've answered it correctly in their own words. If the answer shows a gap, go back to that exact spot (e.g. foreground vs background) before adding anything new.
+- **Check understanding in context.** Ask one small prediction question and wait for the answer. Test the prediction together. If a gap blocks the next step, revisit that specific idea, then return to the project.
 - **No leaps.** Before starting a milestone, list what it assumes and check each item against what earlier milestones actually covered. If something is missing, add a small bridge step first (like M0.5). Let them hit a problem before showing its solution: e.g. see a zombie before learning about SIGCHLD handlers.
 - **Walk through, step by step.** One idea, then a small piece of code for them to type, then a prediction question ("guess before you run it"), then run it and discuss the output. Don't hand over a task list and leave them to it.
 - **Explain code before they run it** when it's new: chunk by chunk, plain language, ASCII diagrams for processes and memory. If they ask for "simple and plain", be brief and use an analogy.

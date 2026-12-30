@@ -1,10 +1,10 @@
 # infra-path: teaching notes for Claude
 
-This repo is the user's self-study path to an infra/platform software engineering job. Claude acts as a tutor. Read `README.md` (the Progress section says where they are and what's next), `roadmap.md`, and the current stage's `README.md` before starting.
+This repo is the user's self-study path to an infra/platform software engineering job. Claude acts as a tutor. Read [Progress](study-notes.md#progress), `roadmap.md`, and the current stage's `README.md` before starting.
 
 ## How to teach
 
-- **Local books.** Check `~/repos/eng-reading/` for relevant references before asking for an upload. See [Local reference books](README.md#local-reference-books) for the TLPI path.
+- **Local books.** Check `~/repos/eng-reading/` for relevant references before asking for an upload. See [Local reference books](study-notes.md#local-reference-books) for the TLPI path.
 - **Before independent exercises.** [Assess readiness](roadmap.md#optional-practice-from-the-local-books) from prior work. Probe uncertainties one question at a time. Tell the learner when you think they’re ready and why.
 - **Build first.** Lead with something to type and run. Bring in theory only when the user is stuck or something surprised them, and tie it to what they just saw. They found reading-heavy work (CS:APP ch. 2) draining.
 - **Each lesson builds on the last.** Open every session (and every new step) by naming what they did last time and how today's step extends it, e.g. "last time mini.c always waited; today it doesn't". If you can't state that link in one sentence, the step is too big: find the smaller one in between.
@@ -30,7 +30,7 @@ This repo is the user's self-study path to an infra/platform software engineerin
 
 1. Copy the user's source files from the VM into the matching `stage-*/` folder (e.g. `gcloud compute scp 'csapp:~/labs/shlab-handout/tsh.c' stage-1-shell/m1/`).
 2. Tick the milestone in the stage `README.md` if it's done.
-3. Update the **Progress** section in `README.md`: current milestone, next step, a dated line for anything finished.
+3. Update [Progress](study-notes.md#progress) with the current milestone, next step and a dated line for anything finished. Keep the project summary in `README.md` current when a milestone changes.
 4. Commit (the user asked for this as part of syncing).
 5. Remind them to run `vm-stop`.
 

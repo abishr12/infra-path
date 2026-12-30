@@ -2,7 +2,7 @@
 
 Moved after the shell stage (2026-11-30): practical work first, theory when it pays off.
 
-For now, use the [local Global Edition](../README.md#local-books-by-stage) of *Computer Systems: A Programmer's Perspective*, 3rd ed.
+For now, use the [local Global Edition](../study-notes.md#local-books-by-stage) of *Computer Systems: A Programmer's Perspective*, 3rd ed.
 
 Lectures: CMU 15-213, https://www.cs.cmu.edu/~213/ · Labs: https://csapp.cs.cmu.edu/3e/labs.html
 
